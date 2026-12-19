@@ -1,0 +1,963 @@
+{
+  "_how_to_edit": "Change any text between quotes and save. To add a project, copy one block in 'projects' and edit it. Sections with show:false are hidden on the site. When you have a real screenshot, put its file name in 'screenshot' and it replaces the diagram.",
+  "about": {
+    "title": "Hi, this is Rim.",
+    "lead": "I treat tech like a blank canvas: every problem is a chance to build a better fix.",
+    "paragraphs": [
+      "I'm in my last year of Computer Science at AIU in Malaysia, and I'm heading into cloud support. I learn by doing: I set things up on AWS, break them, then fix them and write down what happened.",
+      "I've also been a freelance designer and video editor for three years. It taught me to explain things simply, which helps a lot when someone's server is down and they're stressed."
+    ]
+  },
+  "education": [
+    {
+      "year": "2027",
+      "title": "BSc Computer Science (Hons)",
+      "place": "Albukhary International University"
+    }
+  ],
+  "experience": [
+    {
+      "label": "Research",
+      "title": "Research assistant",
+      "detail": "IoT water-quality project, AIU"
+    },
+    {
+      "label": "Freelance",
+      "title": "Designer and video editor",
+      "detail": "3+ years"
+    }
+  ],
+  "research": {
+    "show": false,
+    "items": [
+      {
+        "title": "PAPER TITLE",
+        "note": "Presented at CONFERENCE NAME, YEAR"
+      }
+    ]
+  },
+  "beyond_class": {
+    "show": true,
+    "items": [
+      {
+        "title": "IIUM MUN 2025",
+        "role": "Best Delegate",
+        "photo": "assets/bc-iium.jpg"
+      },
+      {
+        "title": "Hult Prize AIU",
+        "role": "Deputy Campus Director",
+        "photo": "assets/bc-hult.jpg"
+      },
+      {
+        "title": "AIU STEAM Club",
+        "role": "Vice President, 2 years",
+        "photo": "assets/bc-devfest.jpg"
+      },
+      {
+        "title": "OIC Model Summit",
+        "role": "General Secretary",
+        "photo": "assets/bc-oic.jpg"
+      },
+      {
+        "title": "Taylor's MUN 2025",
+        "role": "Honorable Mention",
+        "photo": "assets/bc-taylors.jpg"
+      },
+      {
+        "title": "DARB Hackathon 2026",
+        "role": "Team member",
+        "photo": "assets/bc-darb.jpg"
+      }
+    ]
+  },
+  "tools": {
+    "Cloud and servers": [
+      "AWS",
+      "Linux",
+      "Ubuntu",
+      "Nginx",
+      "Terraform",
+      "Docker"
+    ],
+    "Code and version control": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Python",
+      "Bash",
+      "VS Code"
+    ],
+    "Design": [
+      "Illustrator",
+      "Photoshop",
+      "Canva"
+    ]
+  },
+  "projects": [
+    {
+      "category": "Cloud · Troubleshooting",
+      "title": "Web troubleshooting lab",
+      "summary": "A web server on AWS that I break on purpose in six different ways, then fix step by step.",
+      "what_i_did": [
+        "Built a VPC and an EC2 web server (Nginx) with Terraform, managed through SSM",
+        "Wrote six scripts that cause real faults: closed port, missing route, stopped Nginx, full disk, broken config, detached IAM role",
+        "Wrote a runbook for each one: what the user sees, what to check, and how to fix it"
+      ],
+      "stack": "Terraform · EC2 · VPC · IAM · SSM · Nginx",
+      "link": "github.com/RIM1927/aws-web-troubleshooting-lab",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Visitor",
+            135,
+            40
+          ],
+          [
+            "Internet gateway",
+            135,
+            110
+          ],
+          [
+            "Security group :80",
+            135,
+            175
+          ],
+          [
+            "EC2 · Nginx",
+            135,
+            240
+          ],
+          [
+            "Break script",
+            135,
+            320
+          ],
+          [
+            "Runbook fix",
+            135,
+            390
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "groups": [
+          {
+            "x": 28,
+            "y": 82,
+            "w": 214,
+            "h": 186,
+            "t": "VPC"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Monitoring",
+      "title": "Monitoring and auto-heal",
+      "summary": "A server that watches itself and restarts the website on its own when it goes down.",
+      "what_i_did": [
+        "Installed the CloudWatch agent to track CPU, memory and disk",
+        "Set alarms that send email alerts through SNS",
+        "Wrote a Lambda health check that runs every minute, and a second Lambda that restarts Nginx through SSM",
+        "Tested it with scripts that max out the CPU, fill the disk and stop the site"
+      ],
+      "stack": "CloudWatch · SNS · Lambda · SSM · Terraform · Python",
+      "link": "github.com/RIM1927/aws-monitoring-autoheal",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "EC2 · Nginx",
+            135,
+            40
+          ],
+          [
+            "CloudWatch agent",
+            135,
+            105
+          ],
+          [
+            "Site-down alarm",
+            135,
+            170
+          ],
+          [
+            "SNS",
+            135,
+            235
+          ],
+          [
+            "Email alert",
+            72,
+            305
+          ],
+          [
+            "Lambda restart",
+            195,
+            305
+          ],
+          [
+            "SSM: restart Nginx",
+            170,
+            375
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · DevOps",
+      "title": "Flask app with CI/CD",
+      "summary": "A small web app that tests and deploys itself to AWS every time I push code.",
+      "what_i_did": [
+        "Built a Flask app with tests (pytest) and packed it in a Docker image",
+        "GitHub Actions lints, tests and builds the image on every pull request",
+        "On main, it pushes the image to ECR and deploys it to EC2 through SSM",
+        "Used OIDC so GitHub never stores AWS keys"
+      ],
+      "stack": "Docker · GitHub Actions · ECR · EC2 · OIDC · Terraform",
+      "link": "github.com/RIM1927/flask-docker-cicd-aws",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "git push",
+            135,
+            40
+          ],
+          [
+            "GitHub Actions",
+            135,
+            105
+          ],
+          [
+            "pytest · ruff",
+            135,
+            170
+          ],
+          [
+            "Docker build",
+            135,
+            235
+          ],
+          [
+            "ECR",
+            135,
+            300
+          ],
+          [
+            "EC2 via SSM",
+            135,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Hosting",
+      "title": "This portfolio, on AWS",
+      "summary": "The site you're looking at runs on AWS, with HTTPS and automatic deploys.",
+      "what_i_did": [
+        "Hosted the site on S3 behind CloudFront",
+        "Added a custom domain with Route 53 and an HTTPS certificate from ACM",
+        "GitHub Actions uploads the new version and clears the CloudFront cache on every push"
+      ],
+      "stack": "S3 · CloudFront · Route 53 · ACM · GitHub Actions",
+      "link": "github.com/RIM1927/portfolio-aws",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Visitor",
+            135,
+            40
+          ],
+          [
+            "Route 53",
+            135,
+            105
+          ],
+          [
+            "CloudFront + HTTPS",
+            135,
+            170
+          ],
+          [
+            "S3 bucket",
+            135,
+            240
+          ],
+          [
+            "GitHub Actions",
+            135,
+            320
+          ],
+          [
+            "git push",
+            135,
+            390
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Serverless",
+      "title": "Support ticket system",
+      "summary": "A simple help desk: users send a problem, get a ticket number, and see its status.",
+      "what_i_did": [
+        "A form sends tickets to API Gateway and a Lambda function",
+        "Tickets are saved in DynamoDB with a status: open, in progress, closed",
+        "SES emails the user a ticket number; errors go to CloudWatch Logs"
+      ],
+      "stack": "API Gateway · Lambda · DynamoDB · SES · CloudWatch",
+      "link": "github.com/RIM1927/serverless-support-tickets",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Support form",
+            135,
+            40
+          ],
+          [
+            "API Gateway",
+            135,
+            110
+          ],
+          [
+            "Lambda",
+            135,
+            180
+          ],
+          [
+            "DynamoDB",
+            72,
+            260
+          ],
+          [
+            "SES email",
+            198,
+            260
+          ],
+          [
+            "Ticket number to user",
+            170,
+            345
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Security",
+      "title": "IAM access troubleshooting lab",
+      "summary": "\"Access Denied\" is one of the most common support tickets, so I built a lab to practise it.",
+      "what_i_did": [
+        "Set up five broken access cases: missing permission, explicit deny, wrong trust policy, S3 bucket policy, and a permission boundary",
+        "Found each cause with the IAM Policy Simulator and CloudTrail",
+        "Fixed each one with the smallest permission needed, and documented it"
+      ],
+      "stack": "IAM · CloudTrail · S3 · Policy Simulator · Terraform",
+      "link": "github.com/RIM1927/iam-access-troubleshooting",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "User / role",
+            135,
+            40
+          ],
+          [
+            "Access Denied",
+            135,
+            105
+          ],
+          [
+            "CloudTrail",
+            72,
+            180
+          ],
+          [
+            "Policy Simulator",
+            190,
+            180
+          ],
+          [
+            "Root cause",
+            135,
+            260
+          ],
+          [
+            "Least-privilege fix",
+            135,
+            340
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Backup",
+      "title": "Backup and restore",
+      "summary": "Daily backups are only useful if you can restore them, so I tested it.",
+      "what_i_did": [
+        "Created a daily AWS Backup plan for EC2 and EBS with 7-day retention",
+        "Deleted the server on purpose and restored it from the backup",
+        "Wrote a restore runbook and timed how long the recovery takes"
+      ],
+      "stack": "AWS Backup · EBS · EC2 · CloudWatch",
+      "link": "github.com/RIM1927/aws-backup-restore",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "EC2 + EBS",
+            135,
+            40
+          ],
+          [
+            "AWS Backup plan",
+            135,
+            105
+          ],
+          [
+            "Recovery points · 7 days",
+            135,
+            170
+          ],
+          [
+            "Server deleted",
+            135,
+            245
+          ],
+          [
+            "Restore",
+            135,
+            315
+          ],
+          [
+            "EC2 back online",
+            135,
+            385
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Infrastructure",
+      "title": "AWS cloud infrastructure lab",
+      "summary": "My first full AWS setup, built by hand to understand how the pieces connect.",
+      "what_i_did": [
+        "Created a VPC with an EC2 server",
+        "Controlled access with IAM roles and security groups",
+        "Monitored the server with CloudWatch"
+      ],
+      "stack": "VPC · EC2 · IAM · Security Groups · CloudWatch",
+      "link": "",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Internet",
+            135,
+            40
+          ],
+          [
+            "Security group",
+            135,
+            120
+          ],
+          [
+            "EC2",
+            135,
+            190
+          ],
+          [
+            "IAM role",
+            75,
+            265
+          ],
+          [
+            "CloudWatch",
+            195,
+            265
+          ],
+          [
+            "Metrics + alarms",
+            135,
+            345
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "groups": [
+          {
+            "x": 20,
+            "y": 90,
+            "w": 230,
+            "h": 205,
+            "t": "VPC"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Linux",
+      "title": "Linux server lab",
+      "summary": "A Linux server set up from scratch on my own laptop.",
+      "what_i_did": [
+        "Installed Ubuntu Server in VirtualBox",
+        "Set up remote access with SSH",
+        "Installed and configured Nginx to serve a website"
+      ],
+      "stack": "Ubuntu Server · VirtualBox · SSH · Nginx",
+      "link": "",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "laptop",
+            135,
+            40
+          ],
+          [
+            "VirtualBox",
+            135,
+            105
+          ],
+          [
+            "Ubuntu Server",
+            135,
+            175
+          ],
+          [
+            "SSH",
+            75,
+            250
+          ],
+          [
+            "Nginx",
+            195,
+            250
+          ],
+          [
+            "Website",
+            135,
+            330
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Cloud · Scripting",
+      "title": "Server monitoring script",
+      "summary": "A Python script that keeps an eye on a server and warns me before it runs out of resources.",
+      "what_i_did": [
+        "Checks CPU, memory and disk use",
+        "Sends an alert when a limit is crossed",
+        "Logs every check so I can look back at what happened"
+      ],
+      "stack": "Python · Linux",
+      "link": "",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Python script",
+            135,
+            40
+          ],
+          [
+            "CPU · memory · disk",
+            135,
+            110
+          ],
+          [
+            "Over the limit?",
+            135,
+            180
+          ],
+          [
+            "Alert",
+            75,
+            255
+          ],
+          [
+            "Log file",
+            195,
+            255
+          ],
+          [
+            "Look back later",
+            135,
+            335
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "category": "IoT",
+      "title": "Aqua Life",
+      "summary": "An IoT system that helps small fish farmers keep an eye on their water.",
+      "what_i_did": [
+        "ESP32 sensors measure temperature, pH, dissolved solids and oxygen",
+        "Worked on the research as a research assistant at AIU",
+        "Next step: sending the data to the cloud and showing it in a mobile app"
+      ],
+      "stack": "ESP32 · IoT sensors · Academic project",
+      "link": "",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "ESP32 sensors",
+            135,
+            40
+          ],
+          [
+            "Temp · pH · TDS · O2",
+            135,
+            110
+          ],
+          [
+            "Readings",
+            135,
+            180
+          ],
+          [
+            "Cloud",
+            135,
+            260,
+            0,
+            1
+          ],
+          [
+            "Mobile app",
+            135,
+            335,
+            0,
+            1
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "category": "AI",
+      "title": "A2S: sign language to speech",
+      "summary": "A project that turns American Sign Language into spoken English.",
+      "what_i_did": [
+        "Uses hand movements and facial expressions to recognise signs",
+        "I worked on the research on facial expressions in sign language"
+      ],
+      "stack": "Computer vision · Academic project",
+      "link": "",
+      "screenshot": "",
+      "diagram": {
+        "nodes": [
+          [
+            "Camera",
+            135,
+            40
+          ],
+          [
+            "Hands + face",
+            135,
+            110
+          ],
+          [
+            "Sign recognition",
+            135,
+            180
+          ],
+          [
+            "Text",
+            135,
+            250
+          ],
+          [
+            "Speech",
+            135,
+            320
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    }
+  ],
+  "contact": {
+    "title": "Let's work together.",
+    "text": "Open to cloud, DevOps and IT support internships from March 2027. Based in Malaysia, open to relocation or remote.",
+    "email": "rimmorhi@gmail.com",
+    "linkedin": "linkedin.com/in/rim-hasan-539762340",
+    "github": "github.com/RIM1927",
+    "cv": "assets/Rim_Almorhi_CV.pdf"
+  }
+}
