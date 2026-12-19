@@ -33,11 +33,11 @@ p{font-size:15.5px;line-height:1.65;color:#a6aab0}
 .lead{font-size:17px;color:#d6d8db}
 .lbl{font-size:12.5px;color:#dd8851}
 .r{will-change:transform,opacity}
-.fan{position:relative;height:178px}
-.pc{position:absolute;left:50%;top:-2px;width:112px;margin-left:-56px;background:#f1efe9;padding:6px 6px 0;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;cursor:default}
-.pc img{display:block;width:100px;height:92px;object-fit:cover;border-radius:1px}
-.pc figcaption{padding:6px 2px 8px;font-size:9.5px;line-height:1.3;color:#5d5f63}
-.pc figcaption b{display:block;font-weight:600;color:#1d1f23;font-size:10.5px}
+.fan{position:relative;height:360px;margin-top:64px}
+.pc{position:absolute;left:50%;top:10px;width:178px;margin-left:-89px;background:#f1efe9;padding:6px 6px 0;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;cursor:default}
+.pc img{display:block;width:166px;height:160px;object-fit:cover;border-radius:1px}
+.pc figcaption{padding:9px 3px 12px;font-size:11.5px;line-height:1.3;color:#5d5f63}
+.pc figcaption b{display:block;font-weight:600;color:#1d1f23;font-size:13px}
 .pc:hover{z-index:20;box-shadow:0 16px 34px rgba(0,0,0,.6)}
 .row{display:flex;gap:22px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}
 .row .y{width:84px;flex:none;font-size:12.5px;color:#7c8087}
@@ -76,6 +76,7 @@ background:linear-gradient(165deg,#222327,#18191c);box-shadow:inset 0 1px 0 rgba
    <nav id="tabs"></nav>
    <div class="folder" id="folder">
     <section class="sheet" id="s-about"></section>
+    <section class="sheet" id="s-beyond"></section>
     <section class="sheet" id="s-tools"></section>
     <section class="sheet" id="s-projects"><div class="lbl r" data-r="0,.4">Projects</div><div id="pcount"></div><div id="track"></div><div id="pbar"><i></i></div></section>
     <section class="sheet" id="s-contact"></section>
@@ -96,7 +97,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 
 /* timeline in screen-heights */
-const T={coverHold:.5,zoom:1.3,about:[1.8,3.2],toTools:.9,tools:1.3,toProj:.9,perProj:.85,toContact:.9,contact:1.4};
+const T={coverHold:.5,zoom:1.3,about:[1.8,3.2],toBeyond:.9,beyond:1.5,toTools:.9,tools:1.3,toProj:.9,perProj:.85,toContact:.9,contact:1.4};
 let S={};
 
 function diagram(d){
@@ -131,8 +132,10 @@ function build(c){
    ${c.research?.show?`<div class="lbl r" data-r=".5,.7" style="margin-top:22px">Research</div>
    ${c.research.items.map(r=>`<div class="row r" data-r=".52,.72"><div><b>${esc(r.title)}</b><small>${esc(r.note)}</small></div></div>`).join('')}`:''}
   </div></div>
-  ${c.beyond_class?.show?`<div style="margin-top:18px"><div class="lbl r" data-r=".42,.62">Beyond class</div>
-   <div class="fan r" data-r=".46,.66">${c.beyond_class.items.map((b,i)=>typeof b==='string'?`<p style="font-size:13.5px">${esc(b)}</p>`:`<figure class="pc" style="--i:${i}"><img src="${esc(b.photo)}" alt="${esc(b.title)}"><figcaption><b>${esc(b.title)}</b>${esc(b.role)}</figcaption></figure>`).join('')}</div></div>`:''}`;
+`;
+ $('#s-beyond').innerHTML=c.beyond_class?.show?`<h1 class="r" data-r="0,.25" style="font-size:56px">Beyond class</h1>
+  <p class="lead r" data-r=".08,.33" style="margin-top:18px;max-width:560px">${esc(c.beyond_class.intro||'')}</p>
+  <div class="fan r" data-r=".12,.4">${c.beyond_class.items.map((b,i)=>typeof b==='string'?`<p style="font-size:13.5px">${esc(b)}</p>`:`<figure class="pc" style="--i:${i}"><img src="${esc(b.photo)}" alt="${esc(b.title)}"><figcaption><b>${esc(b.title)}</b>${esc(b.role)}</figcaption></figure>`).join('')}</div>`:'';
  $('#s-tools').innerHTML=`<h1 class="r" data-r="0,.25" style="font-size:56px">Tools</h1>`+
   Object.entries(c.tools).map(([g,list],gi)=>`<div class="lbl r" data-r="${.1+gi*.1},${.3+gi*.1}" style="margin-top:28px">${esc(g)}</div>
   <div class="tools">${list.map((t,i)=>`<div class="tool r" data-r="${.14+gi*.1+i*.025},${.34+gi*.1+i*.025}"><div>${ICON[t]?`<img src="assets/${ICON[t]}.svg" alt="">`:''}</div><span>${esc(t)}</span></div>`).join('')}</div>`).join('');
@@ -167,6 +170,7 @@ function build(c){
  /* timeline marks */
  const n=c.projects.length;let t=T.coverHold+T.zoom;
  S.aboutStart=t-0.25; t+=T.about[1];
+ S.beyondIn=t; S.beyondStart=t+.2; t+=T.toBeyond; t+=T.beyond;
  S.toolsIn=t; S.toolsStart=t+.2; t+=T.toTools; t+=T.tools;
  S.projIn=t; t+=T.toProj; S.projStart=t; t+=n*T.perProj; S.projEnd=t;
  S.contactIn=t; S.contactStart=t+.2; t+=T.toContact; t+=T.contact;
@@ -187,7 +191,7 @@ addEventListener('resize',size);
 function fan(k){
  const cs=document.querySelectorAll('.pc'),n=cs.length,m=(n-1)/2;
  cs.forEach((c,i)=>{const d=i-m;
-  c.style.transform=`translateX(${d*lerp(6,124,k)}px) translateY(${d*d*lerp(0,2.2,k)}px) rotate(${d*lerp(1,4,k)}deg)`+(c.matches(':hover')?' translateY(-18px) scale(1.06)':'');
+  c.style.transform=`translateX(${d*lerp(8,132,k)}px) translateY(${d*d*lerp(0,2.2,k)}px) rotate(${d*lerp(1,4,k)}deg)`+(c.matches(':hover')?' translateY(-18px) scale(1.06)':'');
   c.style.zIndex=c.matches(':hover')?20:i;});
 }
 function reveal(sec,local){
@@ -221,12 +225,14 @@ function frame(){
   cov.style.visibility=z>=.9?'hidden':'visible';
   $('#hint').style.opacity=cur>.15?0:1;
   /* sheets */
-  sheet($('#s-about'),-1,0,S.toolsIn,S.toolsIn+T.toTools);
+  sheet($('#s-about'),-1,0,S.beyondIn,S.beyondIn+T.toBeyond);
+  sheet($('#s-beyond'),S.beyondIn,S.beyondIn+T.toBeyond,S.toolsIn,S.toolsIn+T.toTools);
   sheet($('#s-tools'),S.toolsIn,S.toolsIn+T.toTools,S.projIn,S.projIn+T.toProj);
   sheet($('#s-projects'),S.projIn,S.projIn+T.toProj,S.contactIn,S.contactIn+T.toContact);
   sheet($('#s-contact'),S.contactIn,S.contactIn+T.toContact);
   reveal($('#s-about'),(cur-S.aboutStart)/1.6);
-  fan(ease(clamp(((cur-S.aboutStart)/1.6-.5)/.4)));
+  reveal($('#s-beyond'),(cur-S.beyondStart)/1.2);
+  fan(ease(clamp(((cur-S.beyondStart)/1.2-.3)/.45)));
   reveal($('#s-tools'),(cur-S.toolsStart)/1.2);
   reveal($('#s-projects'),(cur-S.projIn)/1);
   reveal($('#s-contact'),(cur-S.contactStart)/1.2);
